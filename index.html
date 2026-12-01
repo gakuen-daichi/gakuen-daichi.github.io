@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>紹介した宿まとめ｜楽縁GAKUEN</title>
+<meta name="description" content="YouTubeショートで紹介した宿を全部まとめたページです。写真をタップすると楽天トラベルの予約ページへ飛べます。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    background: #fdf8f2;
+    color: #33302b;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 16px 12px 40px; }
+  header { text-align: center; padding: 18px 4px 10px; }
+  header h1 { font-size: 26px; letter-spacing: .02em; color: #7a4a21; }
+  header p.sub { font-size: 13px; color: #8a7a68; margin-top: 6px; }
+
+  /* 検索 */
+  .search-box { position: relative; margin: 14px 0 10px; }
+  .search-box input {
+    width: 100%; padding: 13px 14px; font-size: 16px;
+    border: 2px solid #e5d5c0; border-radius: 12px; background: #fff;
+    outline: none;
+  }
+  .search-box input:focus { border-color: #d99a4e; }
+  .suggest {
+    position: absolute; left: 0; right: 0; top: calc(100% + 4px);
+    background: #fff; border: 1px solid #e5d5c0; border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(90,60,20,.15);
+    overflow: hidden; z-index: 30; display: none;
+  }
+  .suggest.open { display: block; }
+  .suggest a {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; text-decoration: none; color: inherit;
+    border-bottom: 1px solid #f3ead9;
+  }
+  .suggest a:last-child { border-bottom: none; }
+  .suggest a:active { background: #faf1e3; }
+  .suggest img, .suggest .s-thumb {
+    width: 56px; height: 42px; object-fit: cover; border-radius: 6px; flex: none;
+    background: linear-gradient(135deg, #d99a4e, #8a5a2b);
+  }
+  .suggest .s-name { font-size: 14px; font-weight: 600; }
+  .suggest .s-price { font-size: 12px; color: #c26d1b; margin-left: auto; white-space: nowrap; }
+  .suggest .s-none { padding: 12px; font-size: 13px; color: #8a7a68; }
+
+  /* テーマ開閉 */
+  .theme-toggle {
+    width: 100%; padding: 12px 14px; font-size: 15px; font-weight: 600;
+    background: #fff; color: #7a4a21; border: 2px solid #e5d5c0; border-radius: 12px;
+    display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+  }
+  .theme-toggle .current { font-size: 13px; color: #c26d1b; font-weight: 700; }
+  .theme-toggle .arrow { transition: transform .2s; font-size: 12px; color: #b39a7a; }
+  .theme-toggle.open .arrow { transform: rotate(180deg); }
+  .theme-panel { display: none; padding: 10px 2px 2px; }
+  .theme-panel.open { display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 8px 14px; font-size: 14px; border-radius: 999px;
+    border: 1.5px solid #e0cdb2; background: #fff; color: #6b543c; cursor: pointer;
+  }
+  .chip.active { background: #d99a4e; border-color: #d99a4e; color: #fff; font-weight: 700; }
+
+  /* 並び替え・件数 */
+  .toolbar { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+  .toolbar .count { font-size: 13px; color: #8a7a68; }
+  .toolbar select {
+    margin-left: auto; padding: 9px 10px; font-size: 14px;
+    border: 1.5px solid #e0cdb2; border-radius: 10px; background: #fff; color: #6b543c;
+  }
+
+  /* カード */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(4, 1fr); } }
+  .card {
+    background: #fff; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(90,60,20,.08); display: flex; flex-direction: column;
+  }
+  .card a.photo { display: block; text-decoration: none; }
+  .photo { position: relative; aspect-ratio: 4 / 3; background: linear-gradient(135deg, #e0aa63, #8a5a2b); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .fallback-name {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    padding: 10px; text-align: center; color: #fff; font-weight: 700; font-size: 15px;
+    text-shadow: 0 1px 4px rgba(0,0,0,.35);
+  }
+  .photo.noimg img { display: none; }
+  .photo.noimg .fallback-name { display: flex; }
+  .card .body { padding: 9px 10px 11px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+  .card .theme { font-size: 10.5px; color: #b07f3f; font-weight: 700; letter-spacing: .03em; }
+  .card .name { font-size: 14.5px; font-weight: 700; line-height: 1.35; }
+  .card .area { font-size: 12px; color: #8a7a68; }
+  .card .price { font-size: 15px; font-weight: 700; color: #c26d1b; margin-top: auto; padding-top: 4px; }
+  .card .note { font-size: 11px; color: #a08a6d; }
+  .empty { text-align: center; color: #8a7a68; font-size: 14px; padding: 36px 0; display: none; }
+
+  /* ページャー */
+  .pager { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 20px; flex-wrap: wrap; }
+  .pager button {
+    min-width: 40px; padding: 9px 12px; font-size: 14px; border-radius: 10px;
+    border: 1.5px solid #e0cdb2; background: #fff; color: #6b543c; cursor: pointer;
+  }
+  .pager button.active { background: #d99a4e; border-color: #d99a4e; color: #fff; font-weight: 700; }
+  .pager button:disabled { opacity: .35; cursor: default; }
+
+  footer { margin-top: 34px; text-align: center; font-size: 12px; color: #a08a6d; }
+  footer .yt {
+    display: inline-block; margin-top: 10px; padding: 11px 20px;
+    background: #e0342b; color: #fff; border-radius: 999px;
+    text-decoration: none; font-size: 14px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🏨 紹介した宿まとめ</h1>
+    <p class="sub">YouTubeショートで紹介した宿を全部まとめました。<br>写真をタップすると楽天トラベルの予約ページへ飛べます。</p>
+  </header>
+
+  <div class="search-box">
+    <input type="search" id="q" placeholder="宿名・エリアで検索（1文字から候補が出ます）" autocomplete="off">
+    <div class="suggest" id="suggest"></div>
+  </div>
+
+  <button class="theme-toggle" id="themeToggle" aria-expanded="false">
+    <span>テーマで絞り込む</span>
+    <span><span class="current" id="themeCurrent">すべて</span> <span class="arrow">▼</span></span>
+  </button>
+  <div class="theme-panel" id="themePanel">
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="toolbar">
+    <span class="count" id="count"></span>
+    <select id="sort">
+      <option value="new">新しい順</option>
+      <option value="asc">価格の安い順</option>
+      <option value="desc">価格の高い順</option>
+    </select>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">条件に合う宿が見つかりませんでした。</div>
+  <div class="pager" id="pager"></div>
+
+  <footer>
+    <p>※アフィリエイトリンクを含みます</p>
+    <p>金額は紹介時点の参考価格です。最新の料金は予約ページでご確認ください。</p>
+    <a class="yt" href="https://youtube.com/@gakuenno.1" target="_blank" rel="noopener">▶ 楽縁GAKUEN のYouTubeはこちら</a>
+  </footer>
+</div>
+
+<script>
+var MOSHI = "https://af.moshimo.com/af/c/click?a_id=5927368&p_id=55&pc_id=55&pl_id=624&url=";
+function rakutenLink(id) {
+  return MOSHI + encodeURIComponent("https://travel.rakuten.co.jp/HOTEL/" + id + "/" + id + ".html");
+}
+function photoUrl(id) { return "https://trvimg.r10s.jp/share/HOTEL/" + id + "/" + id + ".jpg"; }
+
+var HOTELS = [
+  { name: "唐津シーサイドホテル", area: "佐賀・唐津", price: "¥10,500〜/人", priceNum: 10500, id: 52129, theme: "キャンプ特集", yomi: "からつしーさいどほてる からつ さが" },
+  { name: "レイクランドホテル みづのさと", area: "山梨・本栖湖", price: "¥25,500〜/人", priceNum: 25500, id: 37516, theme: "キャンプ特集", yomi: "れいくらんどほてる みづのさと もとすこ やまなし" },
+  { name: "休暇村富士", area: "静岡・富士宮", price: "¥9,750〜/2名1室", priceNum: 9750, id: 76861, theme: "キャンプ特集", yomi: "きゅうかむらふじ ふじのみや しずおか" },
+  { name: "天然温泉 夕霧の湯 ドーミーインPREMIUMなんば", area: "大阪・なんば", price: "¥6,425〜", priceNum: 6425, id: 143240, theme: "ドーミーイン特集", yomi: "てんねんおんせん ゆうぎりのゆ どーみーいんぷれみあむなんば おおさか" },
+  { name: "天然温泉 浪漫湯 ドーミーイン神戸元町", area: "神戸・元町", price: "¥7,475〜", priceNum: 7475, id: 179274, theme: "ドーミーイン特集", yomi: "てんねんおんせん ろまんゆ どーみーいんこうべもとまち こうべ" },
+  { name: "天然温泉 花蛍の湯 ドーミーインPREMIUM京都駅前", area: "京都・京都駅前", price: "¥8,625〜", priceNum: 8625, id: 104701, theme: "ドーミーイン特集", yomi: "てんねんおんせん はなほたるのゆ どーみーいんぷれみあむきょうとえきまえ きょうと" },
+  { name: "美榛苑", area: "奈良・宇陀", price: "¥7,500〜", priceNum: 7500, id: 109440, theme: "穴場スポット", yomi: "みはりえん うだ なら" },
+  { name: "竹田城 城下町 HOTEL EN", area: "兵庫・朝来", price: "¥35,389〜", priceNum: 35389, id: 145001, theme: "穴場スポット", yomi: "たけだじょう じょうかまち ほてるえん あさご ひょうご" },
+  { name: "加太淡嶋温泉 大阪屋 ひいなの湯", area: "和歌山・加太", price: "¥14,300〜/人", priceNum: 14300, id: 19241, theme: "穴場スポット", yomi: "かだあわしまおんせん おおさかや ひいなのゆ わかやま" },
+  { name: "神戸北野ホテル", area: "神戸・北野", price: "¥54,288〜", priceNum: 54288, id: 5506, theme: "神戸モデルコース", yomi: "こうべきたのほてる こうべ" },
+  { name: "神戸元町東急REIホテル", area: "神戸・元町", price: "¥10,600〜", priceNum: 10600, id: 76924, theme: "神戸モデルコース", yomi: "こうべもとまちとうきゅうれいほてる こうべ" },
+  { name: "ホテルオークラ神戸", area: "神戸・メリケンパーク", price: "¥23,400〜", priceNum: 23400, id: 1648, theme: "神戸モデルコース", yomi: "ほてるおーくらこうべ めりけんぱーく こうべ" },
+  { name: "ザ・プリンス京都宝ヶ池", area: "京都・宝ヶ池", price: "¥30,170〜", priceNum: 30170, id: 1471, theme: "神社・パワースポット", yomi: "ざぷりんすきょうとたからがいけ きょうと" },
+  { name: "淀キャッスルイン", area: "京都・淀", price: "¥9,300〜", priceNum: 9300, id: 164624, theme: "神社・パワースポット", yomi: "よどきゃっするいん きょうと" },
+  { name: "町家ゲストハウス みもろ", area: "奈良", price: "¥9,000〜", priceNum: 9000, id: 149235, theme: "神社・パワースポット", yomi: "まちやげすとはうす みもろ なら" },
+  { name: "ホテル京阪 京橋グランデ", area: "大阪・京橋", price: "¥3,375〜", priceNum: 3375, id: 115, theme: "コスパホテル", yomi: "ほてるけいはん きょうばしぐらんで おおさか" },
+  { name: "ダイワロイネットホテル神戸三宮", area: "神戸・三宮", price: "¥4,750〜", priceNum: 4750, id: 52991, theme: "コスパホテル", yomi: "だいわろいねっとほてるこうべさんのみや こうべ" },
+  { name: "スマイルホテル京都四条", area: "京都・四条", price: "¥6,900〜", priceNum: 6900, id: 1388, theme: "コスパホテル", yomi: "すまいるほてるきょうとしじょう きょうと" },
+  { name: "ホテル法華クラブ京都", area: "京都", price: "¥3,591〜", priceNum: 3591, id: 122, theme: "コスパホテル", yomi: "ほてるほっけくらぶきょうと きょうと" },
+  { name: "神戸ルミナスホテル三宮", area: "神戸・三宮", price: "¥3,728〜", priceNum: 3728, id: 166545, theme: "コスパホテル", yomi: "こうべるみなすほてるさんのみや こうべ" },
+  { name: "ヴィアイン心斎橋", area: "大阪・心斎橋", price: "¥3,746〜", priceNum: 3746, id: 128269, theme: "コスパホテル", yomi: "ゔぃあいんしんさいばし おおさか" },
+  { name: "ホテルビワドッグ", area: "滋賀・彦根", price: "1人¥27,350〜", priceNum: 27350, id: 188914, theme: "犬と泊まれる宿", yomi: "ほてるびわどっぐ ひこね しが いぬ" },
+  { name: "犬御殿", area: "和歌山・白浜", price: "1人¥15,400〜", priceNum: 15400, id: 147442, theme: "犬と泊まれる宿", yomi: "いぬごてん しらはま わかやま" },
+  { name: "hotel anddoggy京都二条", area: "京都・二条", price: "1人¥6,240〜", priceNum: 6240, id: 191450, theme: "犬と泊まれる宿", yomi: "ほてるあんどどぎーきょうとにじょう きょうと いぬ" },
+  { name: "わんわんパラダイス鳥羽", area: "三重・鳥羽", price: "¥8,201〜", priceNum: 8201, id: 4821, theme: "犬と泊まれる宿", yomi: "わんわんぱらだいすとば みえ いぬ" },
+  { name: "Tiz wan hotel", area: "大阪", price: "1部屋¥6,528〜", priceNum: 6528, id: 187891, theme: "犬と泊まれる宿", yomi: "てぃずわんほてる おおさか いぬ" },
+  { name: "伊勢志摩エバーグレイズ", area: "三重・伊勢志摩", price: "1棟¥24,000〜", priceNum: 24000, id: null, theme: "犬と泊まれる宿", yomi: "いせしまえばーぐれいず みえ いぬ" }
+];
+
+var THEMES = ["すべて", "キャンプ特集", "ドーミーイン特集", "穴場スポット", "神戸モデルコース", "神社・パワースポット", "コスパホテル", "犬と泊まれる宿"];
+var PER_PAGE = 8;
+var state = { q: "", theme: "すべて", sort: "new", page: 1 };
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function matches(h) {
+  if (state.theme !== "すべて" && h.theme !== state.theme) return false;
+  if (!state.q) return true;
+  var q = state.q.toLowerCase();
+  var hay = (h.name + " " + h.area + " " + h.yomi + " " + h.theme).toLowerCase();
+  return hay.indexOf(q) !== -1;
+}
+function filtered() {
+  var list = HOTELS.filter(matches);
+  if (state.sort === "asc") list = list.slice().sort(function (a, b) { return a.priceNum - b.priceNum; });
+  if (state.sort === "desc") list = list.slice().sort(function (a, b) { return b.priceNum - a.priceNum; });
+  return list;
+}
+function photoHtml(h) {
+  if (!h.id) {
+    return '<div class="photo noimg"><span class="fallback-name">' + esc(h.name) + '</span></div>';
+  }
+  return '<div class="photo"><img src="' + photoUrl(h.id) + '" alt="' + esc(h.name) + '" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\')"><span class="fallback-name">' + esc(h.name) + '</span></div>';
+}
+function cardHtml(h) {
+  var inner = photoHtml(h)
+    + '<div class="body"><div class="theme">' + esc(h.theme) + '</div>'
+    + '<div class="name">' + esc(h.name) + '</div>'
+    + '<div class="area">📍' + esc(h.area) + '</div>'
+    + '<div class="price">' + esc(h.price) + '</div>'
+    + (h.id ? '' : '<div class="note">予約は公式サイトから</div>')
+    + '</div>';
+  if (h.id) {
+    return '<div class="card"><a class="photo" href="' + rakutenLink(h.id) + '" target="_blank" rel="noopener sponsored">' + inner + '</a></div>';
+  }
+  return '<div class="card">' + inner + '</div>';
+}
+function render() {
+  var list = filtered();
+  var pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+  if (state.page > pages) state.page = pages;
+  var start = (state.page - 1) * PER_PAGE;
+  var pageItems = list.slice(start, start + PER_PAGE);
+  document.getElementById("grid").innerHTML = pageItems.map(cardHtml).join("");
+  document.getElementById("empty").style.display = list.length ? "none" : "block";
+  document.getElementById("count").textContent = "全" + list.length + "軒";
+  var pager = document.getElementById("pager");
+  var html = "";
+  if (pages > 1) {
+    html += '<button id="pgPrev"' + (state.page === 1 ? " disabled" : "") + '>前へ</button>';
+    for (var i = 1; i <= pages; i++) {
+      html += '<button data-page="' + i + '"' + (i === state.page ? ' class="active"' : "") + '>' + i + '</button>';
+    }
+    html += '<button id="pgNext"' + (state.page === pages ? " disabled" : "") + '>次へ</button>';
+  }
+  pager.innerHTML = html;
+  var prev = document.getElementById("pgPrev");
+  var next = document.getElementById("pgNext");
+  if (prev) prev.addEventListener("click", function () { state.page--; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  if (next) next.addEventListener("click", function () { state.page++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  var btns = pager.querySelectorAll("[data-page]");
+  for (var j = 0; j < btns.length; j++) {
+    btns[j].addEventListener("click", function () {
+      state.page = parseInt(this.getAttribute("data-page"), 10);
+      render(); window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+/* テーマチップ */
+var chipsEl = document.getElementById("chips");
+THEMES.forEach(function (t) {
+  var b = document.createElement("button");
+  b.className = "chip" + (t === state.theme ? " active" : "");
+  b.textContent = t;
+  b.addEventListener("click", function () {
+    state.theme = t; state.page = 1;
+    document.getElementById("themeCurrent").textContent = t;
+    var all = chipsEl.querySelectorAll(".chip");
+    for (var i = 0; i < all.length; i++) all[i].classList.toggle("active", all[i].textContent === t);
+    render();
+  });
+  chipsEl.appendChild(b);
+});
+var toggle = document.getElementById("themeToggle");
+var panel = document.getElementById("themePanel");
+toggle.addEventListener("click", function () {
+  var open = panel.classList.toggle("open");
+  toggle.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+});
+
+/* 並び替え */
+document.getElementById("sort").addEventListener("change", function () {
+  state.sort = this.value; state.page = 1; render();
+});
+
+/* 検索＋候補 */
+var qInput = document.getElementById("q");
+var suggest = document.getElementById("suggest");
+function renderSuggest() {
+  var q = qInput.value.trim();
+  if (!q) { suggest.classList.remove("open"); suggest.innerHTML = ""; return; }
+  var ql = q.toLowerCase();
+  var hits = HOTELS.filter(function (h) {
+    return (h.name + " " + h.area + " " + h.yomi + " " + h.theme).toLowerCase().indexOf(ql) !== -1;
+  }).slice(0, 6);
+  if (!hits.length) {
+    suggest.innerHTML = '<div class="s-none">候補がありません</div>';
+  } else {
+    suggest.innerHTML = hits.map(function (h) {
+      var thumb = h.id ? '<img src="' + photoUrl(h.id) + '" alt="">' : '<span class="s-thumb"></span>';
+      var open = h.id ? ' href="' + rakutenLink(h.id) + '" target="_blank" rel="noopener sponsored"' : '';
+      return '<a' + open + '>' + thumb + '<span class="s-name">' + esc(h.name) + '</span><span class="s-price">' + esc(h.price) + '</span></a>';
+    }).join("");
+  }
+  suggest.classList.add("open");
+}
+qInput.addEventListener("input", function () {
+  state.q = qInput.value.trim(); state.page = 1;
+  render(); renderSuggest();
+});
+qInput.addEventListener("focus", renderSuggest);
+document.addEventListener("click", function (e) {
+  if (!e.target.closest(".search-box")) suggest.classList.remove("open");
+});
+
+render();
+</script>
+</body>
+</html>
