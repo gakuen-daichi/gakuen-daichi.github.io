@@ -28,6 +28,17 @@
   header p.sub { font-size: 13px; color: #8a7a68; margin-top: 6px; }
 
   /* 検索 */
+  /* 特集バナー */
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 4px; }
+  .feature-card {
+    display: block; padding: 14px 14px 12px; border-radius: 14px;
+    background: linear-gradient(135deg, #d99a4e, #b06a28); color: #fff;
+    text-decoration: none; box-shadow: 0 2px 10px rgba(90,60,20,.18);
+  }
+  .feature-card.alt { background: linear-gradient(135deg, #5b8c5a, #3f6b3e); }
+  .feature-card .f-title { font-size: 15px; font-weight: 800; line-height: 1.4; }
+  .feature-card .f-sub { font-size: 12px; opacity: .92; margin-top: 4px; line-height: 1.5; }
+
   .search-box { position: relative; margin: 14px 0 10px; }
   .search-box input {
     width: 100%; padding: 13px 14px; font-size: 16px;
@@ -134,6 +145,17 @@
     <p class="sub">YouTubeショートで紹介した宿を全部まとめました。<br>カードをタップすると楽天トラベルの予約ページへ飛べます。</p>
   </header>
 
+  <div class="features">
+    <a class="feature-card" href="./year-end.html">
+      <div class="f-title">🎍 年末年始まだ間に合う関西の宿</div>
+      <div class="f-sub">12/26〜1/3に泊まれる関西の宿をエリア・価格帯で絞り込み</div>
+    </a>
+    <a class="feature-card alt" href="./hyogo-budget.html">
+      <div class="f-title">♨️ 予算先行旅・兵庫の穴場</div>
+      <div class="f-sub">平均宿泊費−40%の兵庫。有馬・城崎・神戸のコスパ宿まとめ</div>
+    </a>
+  </div>
+
   <div class="search-box">
     <input type="search" id="q" placeholder="宿名・エリアで検索（1文字から候補が出ます）" autocomplete="off">
     <div class="suggest" id="suggest"></div>
@@ -204,10 +226,17 @@ var HOTELS = [
   { name: "hotel anddoggy京都二条", area: "京都・二条", price: "1人¥6,240〜", priceNum: 6240, id: 191450, theme: "犬と泊まれる宿", yomi: "ほてるあんどどぎーきょうとにじょう きょうと いぬ" },
   { name: "わんわんパラダイス鳥羽", area: "三重・鳥羽", price: "¥8,201〜", priceNum: 8201, id: 4821, theme: "犬と泊まれる宿", yomi: "わんわんぱらだいすとば みえ いぬ" },
   { name: "Tiz wan hotel", area: "大阪", price: "1部屋¥6,528〜", priceNum: 6528, id: 187891, theme: "犬と泊まれる宿", yomi: "てぃずわんほてる おおさか いぬ" },
-  { name: "伊勢志摩エバーグレイズ", area: "三重・伊勢志摩", price: "1棟¥24,000〜", priceNum: 24000, id: null, theme: "犬と泊まれる宿", yomi: "いせしまえばーぐれいず みえ いぬ" }
+  { name: "伊勢志摩エバーグレイズ", area: "三重・伊勢志摩", price: "1棟¥24,000〜", priceNum: 24000, id: null, theme: "犬と泊まれる宿", yomi: "いせしまえばーぐれいず みえ いぬ" },
+  { name: "城崎温泉 あさぎり荘", area: "兵庫・城崎温泉", price: "¥40,300〜/人", priceNum: 40300, id: 79415, theme: "カニ温泉特集", yomi: "きのさきおんせん あさぎりそう きのさき ひょうご" },
+  { name: "城崎温泉 湯宿ささくら", area: "兵庫・城崎温泉", price: "¥34,300〜/人", priceNum: 34300, id: 193255, theme: "カニ温泉特集", yomi: "きのさきおんせん ゆやどささくら きのさき ひょうご" },
+  { name: "城崎温泉 花小路 彩月", area: "兵庫・城崎温泉", price: "¥69,300〜/人", priceNum: 69300, id: 165044, theme: "カニ温泉特集", yomi: "きのさきおんせん はなこうじ さいげつ きのさき ひょうご" },
+  { name: "城崎温泉 東山荘", area: "兵庫・城崎温泉", price: "¥30,450〜/人", priceNum: 30450, id: 5719, theme: "カニ温泉特集", yomi: "きのさきおんせん ひがしやまそう きのさき ひょうご" },
+  { name: "城崎温泉 医食同源の宿 かに庵", area: "兵庫・城崎温泉", price: "¥45,650〜/人", priceNum: 45650, id: 147534, theme: "カニ温泉特集", yomi: "きのさきおんせん いしょくどうげんのやど かにあん きのさき ひょうご" },
+  { name: "城崎温泉 深山", area: "兵庫・城崎温泉", price: "¥58,100〜/人", priceNum: 58100, id: 10829, theme: "カニ温泉特集", yomi: "きのさきおんせん しんざん きのさき ひょうご" },
+  { name: "亀の井ホテル 有馬", area: "兵庫・有馬温泉", price: "¥25,920〜/人", priceNum: 25920, id: 49358, theme: "カニ温泉特集", yomi: "かめのいほてる ありま こうべ ひょうご" }
 ];
 
-var THEMES = ["すべて", "キャンプ特集", "ドーミーイン特集", "穴場スポット", "神戸モデルコース", "神社・パワースポット", "コスパホテル", "犬と泊まれる宿"];
+var THEMES = ["すべて", "キャンプ特集", "ドーミーイン特集", "穴場スポット", "神戸モデルコース", "神社・パワースポット", "コスパホテル", "犬と泊まれる宿", "カニ温泉特集"];
 var PER_PAGE = 8;
 var state = { q: "", theme: "すべて", sort: "new", page: 1 };
 
