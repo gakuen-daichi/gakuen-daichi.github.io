@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-SXB7FP3L26"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-SXB7FP3L26');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>関西の雪見温泉｜湯村・城崎・天橋立・川湯の宿まとめ</title>
+<meta name="description" content="雪の季節に泊まりたい関西の温泉宿まとめ。湯村温泉・城崎温泉・天橋立・川湯温泉の宿を、雪の期待しやすさと客室露天風呂の温泉・沸かし湯の違い付きで紹介します。">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
+    background: #f2f6fb; color: #2e3440; line-height: 1.55;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 16px 12px 40px; }
+  header { text-align: center; padding: 18px 4px 10px; }
+  header h1 { font-size: 24px; letter-spacing: .02em; color: #2c4a6e; line-height: 1.4; }
+  header p.sub { font-size: 13px; color: #6b7a8d; margin-top: 8px; line-height: 1.7; }
+  .period {
+    display: inline-block; margin-top: 10px; padding: 6px 14px;
+    background: #2c4a6e; color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px;
+  }
+  .back { display: inline-block; margin: 12px 0 4px; font-size: 13px; color: #2c6dad; font-weight: 700; text-decoration: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+  .chip {
+    padding: 12px 18px; font-size: 15px; min-height: 44px; border-radius: 999px;
+    border: 2px solid #c9d6e3; background: #fff; color: #3d4a5c; cursor: pointer;
+  }
+  .chip.active { background: #2c4a6e; border-color: #2c4a6e; color: #fff; font-weight: 700; }
+  .toolbar { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+  .toolbar .count { font-size: 13px; color: #6b7a8d; }
+  .toolbar select {
+    margin-left: auto; padding: 9px 10px; font-size: 14px;
+    border: 1.5px solid #c9d6e3; border-radius: 10px; background: #fff; color: #3d4a5c;
+  }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+  .card {
+    background: #fff; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 2px 10px rgba(44,74,110,.10); display: flex; flex-direction: column;
+  }
+  .card a.cardlink { display: flex; flex-direction: column; text-decoration: none; color: inherit; height: 100%; }
+  .photo { position: relative; aspect-ratio: 16 / 10; flex: none; overflow: hidden; background: linear-gradient(135deg, #7fa8c9, #2c4a6e); }
+  .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .photo .fallback-name {
+    position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
+    padding: 10px; text-align: center; color: #fff; font-weight: 700; font-size: 15px;
+    text-shadow: 0 1px 4px rgba(0,0,0,.35);
+  }
+  .photo.noimg img { display: none; }
+  .photo.noimg .fallback-name { display: flex; }
+  .card .body { padding: 10px 11px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; background: #fff; }
+  .card .name {
+    font-size: 14.5px; font-weight: 700; line-height: 1.35;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card .price { font-size: 16px; font-weight: 800; color: #c26d1b; }
+  .card .meta { font-size: 11.5px; color: #6b7a8d; line-height: 1.4; }
+  .card .snow { font-size: 12px; font-weight: 700; color: #2c4a6e; }
+  .card .onsen { font-size: 11.5px; color: #5a6b7d; line-height: 1.5; }
+  .card .warn { font-size: 11px; color: #a05a2c; line-height: 1.5; }
+  .card .check {
+    margin-top: 6px; padding: 8px 10px; text-align: center;
+    background: #2c4a6e; color: #fff; font-size: 13px; font-weight: 700; border-radius: 8px;
+  }
+  .spot-note {
+    background: #fff; border-radius: 14px; padding: 14px; margin-top: 16px;
+    box-shadow: 0 2px 10px rgba(44,74,110,.08);
+  }
+  .spot-note h2 { font-size: 15px; color: #2c4a6e; margin-bottom: 6px; }
+  .spot-note p { font-size: 13px; color: #3d4a5c; line-height: 1.7; }
+  .empty { text-align: center; color: #6b7a8d; font-size: 14px; padding: 36px 0; display: none; }
+  footer { margin-top: 34px; text-align: center; font-size: 12px; color: #8a97a5; }
+  footer .yt {
+    display: inline-block; margin-top: 10px; padding: 11px 20px;
+    background: #e0342b; color: #fff; border-radius: 999px;
+    text-decoration: none; font-size: 14px; font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./index.html">← 宿まとめトップへ戻る</a>
+  <header>
+    <h1>❄️ 関西の雪見温泉</h1>
+    <p class="sub">雪の降る季節に泊まりたい、関西の温泉宿まとめです。<br>湯村温泉・城崎温泉・天橋立・川湯温泉から、雪の期待しやすさと客室露天風呂の違いをチェックできます。</p>
+    <span class="period">雪のシーズン：12月〜2月</span>
+  </header>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="toolbar">
+    <span class="count" id="count"></span>
+    <select id="sort">
+      <option value="asc">価格の安い順</option>
+      <option value="desc">価格の高い順</option>
+    </select>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">条件に合う宿が見つかりませんでした。</div>
+
+  <div class="spot-note">
+    <h2>♨️ 川湯温泉 仙人風呂（冬限定・無料）</h2>
+    <p>川湯温泉の河原に毎年12月1日〜2月28日だけ現れる、日本最大級の大露天風呂。幅約40m・奥行き約15mで「千人が一度に入れる」といわれています。営業時間は6:30〜22:00（最終入場21:30）、料金は無料（お気持ちの募金制）。混浴で水着または湯あみ着の着用が必須です。目の前の旅館「川湯温泉 冨士屋」に泊まれば、湯あみ着のレンタルもできます。雪景色の保証はありませんが、冬限定の湯けむりと巨大露天風呂が楽しめます。</p>
+  </div>
+
+  <footer>
+    <p>※アフィリエイトリンクを含みます</p>
+    <p>金額は紹介時点の参考価格です。料金・空き状況は予約ページでご確認ください。雪の降り方は年や日によって変わるため、直前の天気予報もご確認ください。</p>
+    <a class="yt" href="https://youtube.com/@gakuenno.1" target="_blank" rel="noopener">▶ 楽縁GAKUEN のYouTubeはこちら</a>
+  </footer>
+</div>
+
+<script>
+var MOSHI = "https://af.moshimo.com/af/c/click?a_id=5927368&p_id=55&pc_id=55&pl_id=624&url=";
+function rakutenLink(id) {
+  return MOSHI + encodeURIComponent("https://travel.rakuten.co.jp/HOTEL/" + id + "/" + id + ".html");
+}
+function photoUrl(id) { return "https://trvimg.r10s.jp/share/HOTEL/" + id + "/" + id + ".jpg"; }
+
+var HOTELS = [
+  { name: "湯村温泉 佳泉郷 井づつや", area: "湯村温泉", price: "¥11,000〜/1泊", priceNum: 11000, id: 19964,
+    snow: "雪の期待度：高", snowNote: "日本海側・兵庫県北部の湯村温泉。近隣の豊岡では2月の降雪の深さ合計の平年値116cm。",
+    onsen: "客室露天風呂：源泉温泉あり。大浴場・露天風呂は自家源泉かけ流し（加水あり）。源泉は約90〜98℃の高温泉。",
+    warn: "価格は楽天トラベル最安（2026/11/29時点の記事より）。" },
+  { name: "湯村温泉 朝野家", area: "湯村温泉", price: "¥24,200〜/人", priceNum: 24200, id: 10714,
+    snow: "雪の期待度：高", snowNote: "日本海側・兵庫県北部の湯村温泉。近隣の豊岡では2月の降雪の深さ合計の平年値116cm。",
+    onsen: "客室露天風呂：源泉かけ流しあり。大浴場は自家源泉100％かけ流し（加水なし）。約98℃の自家源泉4本。",
+    warn: "価格は1泊2食付き・大人2名1室時の例（2026年12月上旬の日程例）。" },
+  { name: "城崎温泉 西村屋ホテル招月庭", area: "城崎温泉", price: "¥41,800〜/1室", priceNum: 41800, id: 14007,
+    snow: "雪の期待度：高", snowNote: "城崎温泉は豊岡市内。気象庁・豊岡の2月の降雪の深さ合計の平年値116cm・最深積雪52cm。",
+    onsen: "大浴場は天然温泉。貸切露天風呂「森のプライベートスパ」も温泉。宿泊中は城崎の7つの外湯めぐりが何度でも無料。",
+    warn: "※客室の露天風呂は沸かし湯（温泉ではありません）。価格は楽天トラベル最安（2026/11/23時点の記事より）。" },
+  { name: "夕日ヶ浦温泉 雨情草庵", area: "天橋立・丹後", price: "¥84,700〜/人", priceNum: 84700, id: 72074,
+    snow: "雪の期待度：中", snowNote: "天橋立の雪は12月〜3月が目安で1〜2月が候補。ただし積雪は日により異なり、雪景色の保証はありません。",
+    onsen: "全客室が温泉風呂付きの完全独立型（6棟のみ・大人専用）。大浴場は加温・加水あり。",
+    warn: "価格は1泊2食付き（2024〜2025年シーズンの参考価格）。住所は京都府京丹後市網野町（夕日ヶ浦温泉）。" },
+  { name: "天橋立温泉 ホテル北野屋", area: "天橋立・丹後", price: "¥29,700〜", priceNum: 29700, id: 6010,
+    snow: "雪の期待度：中", snowNote: "天橋立の雪は12月〜3月が目安で1〜2月が候補。ただし積雪は日により異なり、雪景色の保証はありません。",
+    onsen: "客室露天風呂あり（花崗岩造り・24時間入浴可）。大浴場・庭園露天風呂は天橋立温泉。源泉温度32.2℃のため加温あり。",
+    warn: "価格は1泊2食付きの目安。客室露天風呂が温泉かどうかは未確認です。天橋立駅から徒歩約7分。" },
+  { name: "川湯温泉 冨士屋", area: "川湯温泉", price: "¥18,850〜/人", priceNum: 18850, id: 1256,
+    snow: "雪の期待度：中（雪景色の保証なし）", snowNote: "和歌山県田辺市の山間部。冬限定の仙人風呂が目の前。雪よりも「湯けむりと巨大露天風呂」が魅力の宿です。",
+    onsen: "客室露天風呂あり（高野槇の木の露天風呂）。源泉「冨士湯」は泉温68℃・湧出量460L/分。貸切露天風呂あり（45分3,300円）。",
+    warn: "価格は1泊2食付き・2名1室時の例。仙人風呂の正面にある旅館です。" }
+];
+
+var AREAS = ["すべて", "湯村温泉", "城崎温泉", "天橋立・丹後", "川湯温泉"];
+var state = { area: "すべて", sort: "asc" };
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function filtered() {
+  var list = HOTELS.filter(function (h) { return state.area === "すべて" || h.area === state.area; });
+  list = list.slice().sort(function (a, b) {
+    return state.sort === "asc" ? a.priceNum - b.priceNum : b.priceNum - a.priceNum;
+  });
+  return list;
+}
+function cardHtml(h) {
+  var inner = '<div class="photo"><img src="' + photoUrl(h.id) + '" alt="' + esc(h.name) + '" loading="lazy" onerror="this.parentNode.classList.add(\'noimg\')"><span class="fallback-name">' + esc(h.name) + '</span></div>'
+    + '<div class="body">'
+    + '<div class="name">' + esc(h.name) + '</div>'
+    + '<div class="price">' + esc(h.price) + '</div>'
+    + '<div class="meta">📍' + esc(h.area) + '</div>'
+    + '<div class="snow">❄ ' + esc(h.snow) + '</div>'
+    + '<div class="onsen">' + esc(h.snowNote) + '<br>' + esc(h.onsen) + '</div>'
+    + '<div class="warn">' + esc(h.warn) + '</div>'
+    + '<div class="check">空き確認はこちら（楽天トラベル）</div>'
+    + '</div>';
+  return '<div class="card"><a class="cardlink" href="' + rakutenLink(h.id) + '" target="_blank" rel="noopener sponsored">' + inner + '</a></div>';
+}
+function render() {
+  var list = filtered();
+  document.getElementById("grid").innerHTML = list.map(cardHtml).join("");
+  document.getElementById("empty").style.display = list.length ? "none" : "block";
+  document.getElementById("count").textContent = "全" + list.length + "軒";
+}
+
+var chipsEl = document.getElementById("chips");
+AREAS.forEach(function (a) {
+  var b = document.createElement("button");
+  b.className = "chip" + (a === state.area ? " active" : "");
+  b.textContent = a;
+  b.addEventListener("click", function () {
+    state.area = a;
+    var all = chipsEl.querySelectorAll(".chip");
+    for (var i = 0; i < all.length; i++) all[i].classList.toggle("active", all[i].textContent === a);
+    render();
+  });
+  chipsEl.appendChild(b);
+});
+document.getElementById("sort").addEventListener("change", function () {
+  state.sort = this.value; render();
+});
+
+render();
+</script>
+</body>
+</html>

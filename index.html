@@ -36,6 +36,8 @@
     text-decoration: none; box-shadow: 0 2px 10px rgba(90,60,20,.18);
   }
   .feature-card.alt { background: linear-gradient(135deg, #5b8c5a, #3f6b3e); }
+  .feature-card.snow { background: linear-gradient(135deg, #5b87b0, #2c4a6e); }
+  .feature-card.sunrise { background: linear-gradient(135deg, #e08a3c, #a34d12); }
   .feature-card .f-title { font-size: 15px; font-weight: 800; line-height: 1.4; }
   .feature-card .f-sub { font-size: 12px; opacity: .92; margin-top: 4px; line-height: 1.5; }
 
@@ -85,6 +87,16 @@
     border: 1.5px solid #e0cdb2; background: #fff; color: #6b543c; cursor: pointer;
   }
   .chip.active { background: #d99a4e; border-color: #d99a4e; color: #fff; font-weight: 700; }
+
+  /* 予算・エリア絞り込み */
+  .filter-row { margin: 12px 0 4px; }
+  .filter-row .f-label { font-size: 13px; font-weight: 700; color: #7a4a21; margin-bottom: 6px; }
+  .filter-row .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .filter-row .chip {
+    padding: 12px 18px; font-size: 15px; min-height: 44px;
+    border-width: 2px;
+  }
+  .filter-note { font-size: 11.5px; color: #a08a6d; margin: 6px 0 0; }
 
   /* 並び替え・件数 */
   .toolbar { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
@@ -154,11 +166,29 @@
       <div class="f-title">♨️ 予算先行旅・兵庫の穴場</div>
       <div class="f-sub">平均宿泊費−40%の兵庫。有馬・城崎・神戸のコスパ宿まとめ</div>
     </a>
+    <a class="feature-card snow" href="./yukimi-onsen.html">
+      <div class="f-title">❄️ 関西の雪見温泉</div>
+      <div class="f-sub">湯村・城崎・天橋立・川湯。雪の期待度と客室露天の違い付き</div>
+    </a>
+    <a class="feature-card sunrise" href="./hatsuhinode.html">
+      <div class="f-title">🌅 初日の出が見える宿・前泊プラン</div>
+      <div class="f-sub">梅田・六甲・京都タワーなど10スポット。日の出時刻と近くの宿</div>
+    </a>
   </div>
 
   <div class="search-box">
     <input type="search" id="q" placeholder="宿名・エリアで検索（1文字から候補が出ます）" autocomplete="off">
     <div class="suggest" id="suggest"></div>
+  </div>
+
+  <div class="filter-row">
+    <div class="f-label">💰 予算で絞り込む</div>
+    <div class="chips" id="budgetChips"></div>
+  </div>
+  <div class="filter-row">
+    <div class="f-label">📍 エリアで絞り込む</div>
+    <div class="chips" id="prefChips"></div>
+    <p class="filter-note">※価格は紹介時点の参考価格です（1人あたり・2名1室など表記が混在します）。最新の料金は予約ページでご確認ください。</p>
   </div>
 
   <button class="theme-toggle" id="themeToggle" aria-expanded="false">
@@ -197,57 +227,71 @@ function rakutenLink(id) {
 function photoUrl(id) { return "https://trvimg.r10s.jp/share/HOTEL/" + id + "/" + id + ".jpg"; }
 
 var HOTELS = [
-  { name: "南千里クリスタルホテル", area: "大阪・南千里", price: "¥9,905〜/2名1室", priceNum: 9905, id: 790, theme: "週末イベント", yomi: "みなみせんりくりすたるほてる せんり すいた おおさか ばんぱく" },
-  { name: "ホテルニューオータニ大阪", area: "大阪・大阪城公園", price: "¥20,250〜/2名1室", priceNum: 20250, id: 91, theme: "週末イベント", yomi: "ほてるにゅーおーたにおおさか おおさかじょうこうえん おおさか" },
-  { name: "ホテルルートイン大阪岸和田－東岸和田駅前／関西空港－", area: "大阪・岸和田", price: "¥10,800〜/2名1室", priceNum: 10800, id: 177129, theme: "週末イベント", yomi: "ほてるるーといんおおさかきしわだ ひがしきしわだ きしわだ おおさか" },
-  { name: "浅草ビューホテル", area: "東京・浅草", price: "¥14,776〜/2名1室", priceNum: 14776, id: 570, theme: "コスパホテル", yomi: "あさくさびゅーほてる あさくさ とうきょう" },
-  { name: "ランプライトブックスホテル名古屋", area: "名古屋・伏見", price: "¥13,580〜/2名1室", priceNum: 13580, id: 164918, theme: "コスパホテル", yomi: "らんぷらいとぶっくすほてるなごや なごや ふしみ" },
-  { name: "ホテルフォルツァ博多駅筑紫口Ⅰ", area: "福岡・博多", price: "¥10,000〜/人", priceNum: 10000, id: 170, theme: "コスパホテル", yomi: "ほてるふぉるつぁはかたえきちくしぐち はかた ふくおか" },
-  { name: "唐津シーサイドホテル", area: "佐賀・唐津", price: "¥10,500〜/人", priceNum: 10500, id: 52129, theme: "キャンプ特集", yomi: "からつしーさいどほてる からつ さが" },
-  { name: "レイクランドホテル みづのさと", area: "山梨・本栖湖", price: "¥25,500〜/人", priceNum: 25500, id: 37516, theme: "キャンプ特集", yomi: "れいくらんどほてる みづのさと もとすこ やまなし" },
-  { name: "休暇村富士", area: "静岡・富士宮", price: "¥9,750〜/2名1室", priceNum: 9750, id: 76861, theme: "キャンプ特集", yomi: "きゅうかむらふじ ふじのみや しずおか" },
-  { name: "天然温泉 夕霧の湯 ドーミーインPREMIUMなんば", area: "大阪・なんば", price: "¥6,425〜", priceNum: 6425, id: 143240, theme: "ドーミーイン特集", yomi: "てんねんおんせん ゆうぎりのゆ どーみーいんぷれみあむなんば おおさか" },
-  { name: "天然温泉 浪漫湯 ドーミーイン神戸元町", area: "神戸・元町", price: "¥7,475〜", priceNum: 7475, id: 179274, theme: "ドーミーイン特集", yomi: "てんねんおんせん ろまんゆ どーみーいんこうべもとまち こうべ" },
-  { name: "天然温泉 花蛍の湯 ドーミーインPREMIUM京都駅前", area: "京都・京都駅前", price: "¥8,625〜", priceNum: 8625, id: 104701, theme: "ドーミーイン特集", yomi: "てんねんおんせん はなほたるのゆ どーみーいんぷれみあむきょうとえきまえ きょうと" },
-  { name: "美榛苑", area: "奈良・宇陀", price: "¥7,500〜", priceNum: 7500, id: 109440, theme: "穴場スポット", yomi: "みはりえん うだ なら" },
-  { name: "竹田城 城下町 HOTEL EN", area: "兵庫・朝来", price: "¥35,389〜", priceNum: 35389, id: 145001, theme: "穴場スポット", yomi: "たけだじょう じょうかまち ほてるえん あさご ひょうご" },
-  { name: "加太淡嶋温泉 大阪屋 ひいなの湯", area: "和歌山・加太", price: "¥14,300〜/人", priceNum: 14300, id: 19241, theme: "穴場スポット", yomi: "かだあわしまおんせん おおさかや ひいなのゆ わかやま" },
-  { name: "神戸北野ホテル", area: "神戸・北野", price: "¥54,288〜", priceNum: 54288, id: 5506, theme: "神戸モデルコース", yomi: "こうべきたのほてる こうべ" },
-  { name: "神戸元町東急REIホテル", area: "神戸・元町", price: "¥10,600〜", priceNum: 10600, id: 76924, theme: "神戸モデルコース", yomi: "こうべもとまちとうきゅうれいほてる こうべ" },
-  { name: "ホテルオークラ神戸", area: "神戸・メリケンパーク", price: "¥23,400〜", priceNum: 23400, id: 1648, theme: "神戸モデルコース", yomi: "ほてるおーくらこうべ めりけんぱーく こうべ" },
-  { name: "ザ・プリンス京都宝ヶ池", area: "京都・宝ヶ池", price: "¥30,170〜", priceNum: 30170, id: 1471, theme: "神社・パワースポット", yomi: "ざぷりんすきょうとたからがいけ きょうと" },
-  { name: "淀キャッスルイン", area: "京都・淀", price: "¥9,300〜", priceNum: 9300, id: 164624, theme: "神社・パワースポット", yomi: "よどきゃっするいん きょうと" },
-  { name: "町家ゲストハウス みもろ", area: "奈良", price: "¥9,000〜", priceNum: 9000, id: 149235, theme: "神社・パワースポット", yomi: "まちやげすとはうす みもろ なら" },
-  { name: "ホテル京阪 京橋グランデ", area: "大阪・京橋", price: "¥3,375〜", priceNum: 3375, id: 115, theme: "コスパホテル", yomi: "ほてるけいはん きょうばしぐらんで おおさか" },
-  { name: "ダイワロイネットホテル神戸三宮", area: "神戸・三宮", price: "¥4,750〜", priceNum: 4750, id: 52991, theme: "コスパホテル", yomi: "だいわろいねっとほてるこうべさんのみや こうべ" },
-  { name: "スマイルホテル京都四条", area: "京都・四条", price: "¥6,900〜", priceNum: 6900, id: 1388, theme: "コスパホテル", yomi: "すまいるほてるきょうとしじょう きょうと" },
-  { name: "ホテル法華クラブ京都", area: "京都", price: "¥3,591〜", priceNum: 3591, id: 122, theme: "コスパホテル", yomi: "ほてるほっけくらぶきょうと きょうと" },
-  { name: "神戸ルミナスホテル三宮", area: "神戸・三宮", price: "¥3,728〜", priceNum: 3728, id: 166545, theme: "コスパホテル", yomi: "こうべるみなすほてるさんのみや こうべ" },
-  { name: "ヴィアイン心斎橋", area: "大阪・心斎橋", price: "¥3,746〜", priceNum: 3746, id: 128269, theme: "コスパホテル", yomi: "ゔぃあいんしんさいばし おおさか" },
-  { name: "ホテルビワドッグ", area: "滋賀・彦根", price: "1人¥27,350〜", priceNum: 27350, id: 188914, theme: "犬と泊まれる宿", yomi: "ほてるびわどっぐ ひこね しが いぬ" },
-  { name: "犬御殿", area: "和歌山・白浜", price: "1人¥15,400〜", priceNum: 15400, id: 147442, theme: "犬と泊まれる宿", yomi: "いぬごてん しらはま わかやま" },
-  { name: "hotel anddoggy京都二条", area: "京都・二条", price: "1人¥6,240〜", priceNum: 6240, id: 191450, theme: "犬と泊まれる宿", yomi: "ほてるあんどどぎーきょうとにじょう きょうと いぬ" },
-  { name: "わんわんパラダイス鳥羽", area: "三重・鳥羽", price: "¥8,201〜", priceNum: 8201, id: 4821, theme: "犬と泊まれる宿", yomi: "わんわんぱらだいすとば みえ いぬ" },
-  { name: "Tiz wan hotel", area: "大阪", price: "1部屋¥6,528〜", priceNum: 6528, id: 187891, theme: "犬と泊まれる宿", yomi: "てぃずわんほてる おおさか いぬ" },
-  { name: "伊勢志摩エバーグレイズ", area: "三重・伊勢志摩", price: "1棟¥24,000〜", priceNum: 24000, id: null, theme: "犬と泊まれる宿", yomi: "いせしまえばーぐれいず みえ いぬ" },
-  { name: "城崎温泉 あさぎり荘", area: "兵庫・城崎温泉", price: "¥40,300〜/人", priceNum: 40300, id: 79415, theme: "カニ温泉特集", yomi: "きのさきおんせん あさぎりそう きのさき ひょうご" },
-  { name: "城崎温泉 湯宿ささくら", area: "兵庫・城崎温泉", price: "¥34,300〜/人", priceNum: 34300, id: 193255, theme: "カニ温泉特集", yomi: "きのさきおんせん ゆやどささくら きのさき ひょうご" },
-  { name: "城崎温泉 花小路 彩月", area: "兵庫・城崎温泉", price: "¥69,300〜/人", priceNum: 69300, id: 165044, theme: "カニ温泉特集", yomi: "きのさきおんせん はなこうじ さいげつ きのさき ひょうご" },
-  { name: "城崎温泉 東山荘", area: "兵庫・城崎温泉", price: "¥30,450〜/人", priceNum: 30450, id: 5719, theme: "カニ温泉特集", yomi: "きのさきおんせん ひがしやまそう きのさき ひょうご" },
-  { name: "城崎温泉 医食同源の宿 かに庵", area: "兵庫・城崎温泉", price: "¥45,650〜/人", priceNum: 45650, id: 147534, theme: "カニ温泉特集", yomi: "きのさきおんせん いしょくどうげんのやど かにあん きのさき ひょうご" },
-  { name: "城崎温泉 深山", area: "兵庫・城崎温泉", price: "¥58,100〜/人", priceNum: 58100, id: 10829, theme: "カニ温泉特集", yomi: "きのさきおんせん しんざん きのさき ひょうご" },
-  { name: "亀の井ホテル 有馬", area: "兵庫・有馬温泉", price: "¥25,920〜/人", priceNum: 25920, id: 49358, theme: "カニ温泉特集", yomi: "かめのいほてる ありま こうべ ひょうご" }
+  { name: "南千里クリスタルホテル", area: "大阪・南千里", pref: "大阪", price: "¥9,905〜/2名1室", priceNum: 9905, id: 790, theme: "週末イベント", yomi: "みなみせんりくりすたるほてる せんり すいた おおさか ばんぱく" },
+  { name: "ホテルニューオータニ大阪", area: "大阪・大阪城公園", pref: "大阪", price: "¥20,250〜/2名1室", priceNum: 20250, id: 91, theme: "週末イベント", yomi: "ほてるにゅーおーたにおおさか おおさかじょうこうえん おおさか" },
+  { name: "ホテルルートイン大阪岸和田－東岸和田駅前／関西空港－", area: "大阪・岸和田", pref: "大阪", price: "¥10,800〜/2名1室", priceNum: 10800, id: 177129, theme: "週末イベント", yomi: "ほてるるーといんおおさかきしわだ ひがしきしわだ きしわだ おおさか" },
+  { name: "浅草ビューホテル", area: "東京・浅草", pref: "その他", price: "¥14,776〜/2名1室", priceNum: 14776, id: 570, theme: "コスパホテル", yomi: "あさくさびゅーほてる あさくさ とうきょう" },
+  { name: "ランプライトブックスホテル名古屋", area: "名古屋・伏見", pref: "その他", price: "¥13,580〜/2名1室", priceNum: 13580, id: 164918, theme: "コスパホテル", yomi: "らんぷらいとぶっくすほてるなごや なごや ふしみ" },
+  { name: "ホテルフォルツァ博多駅筑紫口Ⅰ", area: "福岡・博多", pref: "その他", price: "¥10,000〜/人", priceNum: 10000, id: 170, theme: "コスパホテル", yomi: "ほてるふぉるつぁはかたえきちくしぐち はかた ふくおか" },
+  { name: "唐津シーサイドホテル", area: "佐賀・唐津", pref: "その他", price: "¥10,500〜/人", priceNum: 10500, id: 52129, theme: "キャンプ特集", yomi: "からつしーさいどほてる からつ さが" },
+  { name: "レイクランドホテル みづのさと", area: "山梨・本栖湖", pref: "その他", price: "¥25,500〜/人", priceNum: 25500, id: 37516, theme: "キャンプ特集", yomi: "れいくらんどほてる みづのさと もとすこ やまなし" },
+  { name: "休暇村富士", area: "静岡・富士宮", pref: "その他", price: "¥9,750〜/2名1室", priceNum: 9750, id: 76861, theme: "キャンプ特集", yomi: "きゅうかむらふじ ふじのみや しずおか" },
+  { name: "天然温泉 夕霧の湯 ドーミーインPREMIUMなんば", area: "大阪・なんば", pref: "大阪", price: "¥6,425〜", priceNum: 6425, id: 143240, theme: "ドーミーイン特集", yomi: "てんねんおんせん ゆうぎりのゆ どーみーいんぷれみあむなんば おおさか" },
+  { name: "天然温泉 浪漫湯 ドーミーイン神戸元町", area: "神戸・元町", pref: "兵庫", price: "¥7,475〜", priceNum: 7475, id: 179274, theme: "ドーミーイン特集", yomi: "てんねんおんせん ろまんゆ どーみーいんこうべもとまち こうべ" },
+  { name: "天然温泉 花蛍の湯 ドーミーインPREMIUM京都駅前", area: "京都・京都駅前", pref: "京都", price: "¥8,625〜", priceNum: 8625, id: 104701, theme: "ドーミーイン特集", yomi: "てんねんおんせん はなほたるのゆ どーみーいんぷれみあむきょうとえきまえ きょうと" },
+  { name: "美榛苑", area: "奈良・宇陀", pref: "その他", price: "¥7,500〜", priceNum: 7500, id: 109440, theme: "穴場スポット", yomi: "みはりえん うだ なら" },
+  { name: "竹田城 城下町 HOTEL EN", area: "兵庫・朝来", pref: "兵庫", price: "¥35,389〜", priceNum: 35389, id: 145001, theme: "穴場スポット", yomi: "たけだじょう じょうかまち ほてるえん あさご ひょうご" },
+  { name: "加太淡嶋温泉 大阪屋 ひいなの湯", area: "和歌山・加太", pref: "和歌山", price: "¥14,300〜/人", priceNum: 14300, id: 19241, theme: "穴場スポット", yomi: "かだあわしまおんせん おおさかや ひいなのゆ わかやま" },
+  { name: "神戸北野ホテル", area: "神戸・北野", pref: "兵庫", price: "¥54,288〜", priceNum: 54288, id: 5506, theme: "神戸モデルコース", yomi: "こうべきたのほてる こうべ" },
+  { name: "神戸元町東急REIホテル", area: "神戸・元町", pref: "兵庫", price: "¥10,600〜", priceNum: 10600, id: 76924, theme: "神戸モデルコース", yomi: "こうべもとまちとうきゅうれいほてる こうべ" },
+  { name: "ホテルオークラ神戸", area: "神戸・メリケンパーク", pref: "兵庫", price: "¥23,400〜", priceNum: 23400, id: 1648, theme: "神戸モデルコース", yomi: "ほてるおーくらこうべ めりけんぱーく こうべ" },
+  { name: "ザ・プリンス京都宝ヶ池", area: "京都・宝ヶ池", pref: "京都", price: "¥30,170〜", priceNum: 30170, id: 1471, theme: "神社・パワースポット", yomi: "ざぷりんすきょうとたからがいけ きょうと" },
+  { name: "淀キャッスルイン", area: "京都・淀", pref: "京都", price: "¥9,300〜", priceNum: 9300, id: 164624, theme: "神社・パワースポット", yomi: "よどきゃっするいん きょうと" },
+  { name: "町家ゲストハウス みもろ", area: "奈良", pref: "その他", price: "¥9,000〜", priceNum: 9000, id: 149235, theme: "神社・パワースポット", yomi: "まちやげすとはうす みもろ なら" },
+  { name: "ホテル京阪 京橋グランデ", area: "大阪・京橋", pref: "大阪", price: "¥3,375〜", priceNum: 3375, id: 115, theme: "コスパホテル", yomi: "ほてるけいはん きょうばしぐらんで おおさか" },
+  { name: "ダイワロイネットホテル神戸三宮", area: "神戸・三宮", pref: "兵庫", price: "¥4,750〜", priceNum: 4750, id: 52991, theme: "コスパホテル", yomi: "だいわろいねっとほてるこうべさんのみや こうべ" },
+  { name: "スマイルホテル京都四条", area: "京都・四条", pref: "京都", price: "¥6,900〜", priceNum: 6900, id: 1388, theme: "コスパホテル", yomi: "すまいるほてるきょうとしじょう きょうと" },
+  { name: "ホテル法華クラブ京都", area: "京都", pref: "京都", price: "¥3,591〜", priceNum: 3591, id: 122, theme: "コスパホテル", yomi: "ほてるほっけくらぶきょうと きょうと" },
+  { name: "神戸ルミナスホテル三宮", area: "神戸・三宮", pref: "兵庫", price: "¥3,728〜", priceNum: 3728, id: 166545, theme: "コスパホテル", yomi: "こうべるみなすほてるさんのみや こうべ" },
+  { name: "ヴィアイン心斎橋", area: "大阪・心斎橋", pref: "大阪", price: "¥3,746〜", priceNum: 3746, id: 128269, theme: "コスパホテル", yomi: "ゔぃあいんしんさいばし おおさか" },
+  { name: "ホテルビワドッグ", area: "滋賀・彦根", pref: "滋賀", price: "1人¥27,350〜", priceNum: 27350, id: 188914, theme: "犬と泊まれる宿", yomi: "ほてるびわどっぐ ひこね しが いぬ" },
+  { name: "犬御殿", area: "和歌山・白浜", pref: "和歌山", price: "1人¥15,400〜", priceNum: 15400, id: 147442, theme: "犬と泊まれる宿", yomi: "いぬごてん しらはま わかやま" },
+  { name: "hotel anddoggy京都二条", area: "京都・二条", pref: "京都", price: "1人¥6,240〜", priceNum: 6240, id: 191450, theme: "犬と泊まれる宿", yomi: "ほてるあんどどぎーきょうとにじょう きょうと いぬ" },
+  { name: "わんわんパラダイス鳥羽", area: "三重・鳥羽", pref: "その他", price: "¥8,201〜", priceNum: 8201, id: 4821, theme: "犬と泊まれる宿", yomi: "わんわんぱらだいすとば みえ いぬ" },
+  { name: "Tiz wan hotel", area: "大阪", pref: "大阪", price: "1部屋¥6,528〜", priceNum: 6528, id: 187891, theme: "犬と泊まれる宿", yomi: "てぃずわんほてる おおさか いぬ" },
+  { name: "伊勢志摩エバーグレイズ", area: "三重・伊勢志摩", pref: "その他", price: "1棟¥24,000〜", priceNum: 24000, id: null, theme: "犬と泊まれる宿", yomi: "いせしまえばーぐれいず みえ いぬ" },
+  { name: "城崎温泉 あさぎり荘", area: "兵庫・城崎温泉", pref: "兵庫", price: "¥40,300〜/人", priceNum: 40300, id: 79415, theme: "カニ温泉特集", yomi: "きのさきおんせん あさぎりそう きのさき ひょうご" },
+  { name: "城崎温泉 湯宿ささくら", area: "兵庫・城崎温泉", pref: "兵庫", price: "¥34,300〜/人", priceNum: 34300, id: 193255, theme: "カニ温泉特集", yomi: "きのさきおんせん ゆやどささくら きのさき ひょうご" },
+  { name: "城崎温泉 花小路 彩月", area: "兵庫・城崎温泉", pref: "兵庫", price: "¥69,300〜/人", priceNum: 69300, id: 165044, theme: "カニ温泉特集", yomi: "きのさきおんせん はなこうじ さいげつ きのさき ひょうご" },
+  { name: "城崎温泉 東山荘", area: "兵庫・城崎温泉", pref: "兵庫", price: "¥30,450〜/人", priceNum: 30450, id: 5719, theme: "カニ温泉特集", yomi: "きのさきおんせん ひがしやまそう きのさき ひょうご" },
+  { name: "城崎温泉 医食同源の宿 かに庵", area: "兵庫・城崎温泉", pref: "兵庫", price: "¥45,650〜/人", priceNum: 45650, id: 147534, theme: "カニ温泉特集", yomi: "きのさきおんせん いしょくどうげんのやど かにあん きのさき ひょうご" },
+  { name: "城崎温泉 深山", area: "兵庫・城崎温泉", pref: "兵庫", price: "¥58,100〜/人", priceNum: 58100, id: 10829, theme: "カニ温泉特集", yomi: "きのさきおんせん しんざん きのさき ひょうご" },
+  { name: "亀の井ホテル 有馬", area: "兵庫・有馬温泉", pref: "兵庫", price: "¥25,920〜/人", priceNum: 25920, id: 49358, theme: "カニ温泉特集", yomi: "かめのいほてる ありま こうべ ひょうご" }
 ];
 
 var THEMES = ["すべて", "キャンプ特集", "ドーミーイン特集", "穴場スポット", "神戸モデルコース", "神社・パワースポット", "コスパホテル", "犬と泊まれる宿", "カニ温泉特集", "週末イベント"];
+var BUDGETS = [
+  { key: "all", label: "すべて" },
+  { key: "u5k", label: "〜5,000円" },
+  { key: "m5to10k", label: "5,000〜10,000円" },
+  { key: "o10k", label: "10,000円〜" }
+];
+var PREFS = ["すべて", "大阪", "兵庫", "京都", "滋賀", "和歌山", "その他"];
 var PER_PAGE = 8;
-var state = { q: "", theme: "すべて", sort: "new", page: 1 };
+var state = { q: "", theme: "すべて", sort: "new", page: 1, budget: "all", pref: "すべて" };
 
 function esc(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+function budgetKey(priceNum) {
+  if (priceNum <= 5000) return "u5k";
+  if (priceNum <= 10000) return "m5to10k";
+  return "o10k";
+}
 function matches(h) {
   if (state.theme !== "すべて" && h.theme !== state.theme) return false;
+  if (state.budget !== "all" && budgetKey(h.priceNum) !== state.budget) return false;
+  if (state.pref !== "すべて" && h.pref !== state.pref) return false;
   if (!state.q) return true;
   var q = state.q.toLowerCase();
   var hay = (h.name + " " + h.area + " " + h.yomi + " " + h.theme).toLowerCase();
@@ -255,8 +299,14 @@ function matches(h) {
 }
 function filtered() {
   var list = HOTELS.filter(matches);
-  if (state.sort === "asc") list = list.slice().sort(function (a, b) { return a.priceNum - b.priceNum; });
-  if (state.sort === "desc") list = list.slice().sort(function (a, b) { return b.priceNum - a.priceNum; });
+  if (state.budget !== "all") {
+    /* 予算で絞り込んだ結果は価格の安い順に並べ替える */
+    list = list.slice().sort(function (a, b) { return a.priceNum - b.priceNum; });
+  } else if (state.sort === "asc") {
+    list = list.slice().sort(function (a, b) { return a.priceNum - b.priceNum; });
+  } else if (state.sort === "desc") {
+    list = list.slice().sort(function (a, b) { return b.priceNum - a.priceNum; });
+  }
   return list;
 }
 function photoHtml(h) {
@@ -332,6 +382,38 @@ toggle.addEventListener("click", function () {
   toggle.classList.toggle("open", open);
   toggle.setAttribute("aria-expanded", open ? "true" : "false");
 });
+
+/* 予算・エリアチップ */
+function buildFilterChips(el, items, getKey, getLabel, onPick) {
+  items.forEach(function (it) {
+    var b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = getLabel(it);
+    b.setAttribute("data-key", getKey(it));
+    b.addEventListener("click", function () {
+      onPick(getKey(it));
+      var all = el.querySelectorAll(".chip");
+      for (var i = 0; i < all.length; i++) all[i].classList.toggle("active", all[i].getAttribute("data-key") === getKey(it));
+    });
+    el.appendChild(b);
+  });
+  var first = el.querySelector(".chip");
+  if (first) first.classList.add("active");
+}
+var budgetEl = document.getElementById("budgetChips");
+buildFilterChips(budgetEl, BUDGETS,
+  function (b) { return b.key; },
+  function (b) { return b.label; },
+  function (key) {
+    state.budget = key; state.page = 1;
+    if (key !== "all") { state.sort = "asc"; document.getElementById("sort").value = "asc"; }
+    render();
+  });
+var prefEl = document.getElementById("prefChips");
+buildFilterChips(prefEl, PREFS,
+  function (p) { return p; },
+  function (p) { return p; },
+  function (key) { state.pref = key; state.page = 1; render(); });
 
 /* 並び替え */
 document.getElementById("sort").addEventListener("change", function () {
