@@ -228,6 +228,12 @@ function rakutenLink(id) {
 function photoUrl(id) { return "https://trvimg.r10s.jp/share/HOTEL/" + id + "/" + id + ".jpg"; }
 
 var HOTELS = [
+  { name: "ダブルツリーｂｙヒルトン大阪城", area: "大阪・天満橋", pref: "大阪", price: "¥49,976〜/2名1室", priceNum: 49976, id: 189239, theme: "週末イベント", yomi: "だぶるつりーばいひるとんおおさかじょう おおさかじょう てんまばし おおさか いるみねーしょん きゃっするびゅー" },
+  { name: "レムプラス神戸三宮", area: "兵庫・神戸三宮", pref: "兵庫", price: "¥51,204〜/2名1室", priceNum: 51204, id: 181517, theme: "週末イベント", yomi: "れむぷらすこうべさんのみや こうべ さんのみや ひょうご ぬのびき くりすますまーけっと こうそう" },
+  { name: "アーバンホテル京都二条プレミアム", area: "京都・二条", pref: "京都", price: "¥15,970〜/2名1室", priceNum: 15970, id: 147961, theme: "週末イベント", yomi: "あーばんほてるきょうとにじょうぷれみあむ きょうと にじょう うずまさ たいよくじょう さうな" },
+  { name: "名鉄イン名古屋駅前", area: "愛知・名古屋駅", pref: "その他", price: "料金は予約ページで", priceNum: null, id: 67937, theme: "偉人ゆかりの地", yomi: "めいてついんなごやえきまえ なごや あいち とよださきち あさしょくむりょう" },
+  { name: "天然温泉 とろとろ美肌の湯 スーパーホテルPremier名古屋天然温泉桜通口", area: "愛知・名古屋駅", pref: "その他", price: "¥6,250〜/人", priceNum: 6250, id: 183360, theme: "偉人ゆかりの地", yomi: "てんねんおんせん とろとろびはだのゆ すーぱーほてるぷれみあなごやてんねんおんせんさくらどおりぐち なごや あいち おんせん とよださきち" },
+  { name: "コンフォートホテル浜松", area: "静岡・浜松", pref: "その他", price: "¥2,900〜/人", priceNum: 2900, id: 80815, theme: "偉人ゆかりの地", yomi: "こんふぉーとほてるはままつ はままつ しずおか こさい とよださきち あさしょくむりょう" },
   { name: "天然温泉 加賀の湧泉 ドーミーイン金沢", area: "石川・金沢", pref: "その他", price: "¥6,037〜/1室", priceNum: 6037, id: 53171, theme: "コスパホテル", yomi: "てんねんおんせん かがのゆうせん どーみーいんかなざわ かなざわ いしかわ おんせん よなきそば" },
   { name: "スーパーホテルJR新大阪東口", area: "大阪・新大阪", pref: "大阪", price: "¥7,679〜/2名1室", priceNum: 7679, id: 52852, theme: "コスパホテル", yomi: "すーぱーほてるじぇいあーるしんおおさかひがしぐち しんおおさか おおさか おんせん あさしょくむりょう" },
   { name: "ベッセルイン札幌中島公園", area: "北海道・札幌", pref: "その他", price: "¥14,700〜/2名1室", priceNum: 14700, id: 139991, theme: "コスパホテル", yomi: "べっせるいんさっぽろなかじまこうえん さっぽろ ほっかいどう かいせんどん あさしょく" },
@@ -314,6 +320,7 @@ function esc(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function budgetKey(priceNum) {
+  if (priceNum == null) return "none"; /* 価格未確認の宿は予算絞り込みの対象外 */
   if (priceNum <= 5000) return "u5k";
   if (priceNum <= 10000) return "m5to10k";
   return "o10k";
@@ -329,13 +336,16 @@ function matches(h) {
 }
 function filtered() {
   var list = HOTELS.filter(matches);
+  /* 価格未確認（priceNum: null）の宿は、安い順でも高い順でも末尾に置く */
+  function ascVal(h) { return h.priceNum == null ? Infinity : h.priceNum; }
+  function descVal(h) { return h.priceNum == null ? -Infinity : h.priceNum; }
   if (state.budget !== "all") {
     /* 予算で絞り込んだ結果は価格の安い順に並べ替える */
-    list = list.slice().sort(function (a, b) { return a.priceNum - b.priceNum; });
+    list = list.slice().sort(function (a, b) { return ascVal(a) - ascVal(b); });
   } else if (state.sort === "asc") {
-    list = list.slice().sort(function (a, b) { return a.priceNum - b.priceNum; });
+    list = list.slice().sort(function (a, b) { return ascVal(a) - ascVal(b); });
   } else if (state.sort === "desc") {
-    list = list.slice().sort(function (a, b) { return b.priceNum - a.priceNum; });
+    list = list.slice().sort(function (a, b) { return descVal(b) - descVal(a); });
   }
   return list;
 }
