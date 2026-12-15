@@ -18,25 +18,25 @@
   html { -webkit-text-size-adjust: 100%; }
   body {
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif;
-    background: #fdf8f2;
-    color: #33302b;
+    background: #f4f8f5;
+    color: #2e3833;
     line-height: 1.55;
   }
   .wrap { max-width: 960px; margin: 0 auto; padding: 16px 12px 40px; }
   header { text-align: center; padding: 18px 4px 10px; }
-  header h1 { font-size: 26px; letter-spacing: .02em; color: #7a4a21; }
-  header p.sub { font-size: 13px; color: #8a7a68; margin-top: 6px; }
+  header h1 { font-size: 26px; letter-spacing: .02em; color: #1e4d38; }
+  header p.sub { font-size: 13px; color: #6d7f76; margin-top: 6px; }
 
   /* 検索 */
   /* 特集バナー */
   .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 4px; }
   .feature-card {
     display: block; padding: 14px 14px 12px; border-radius: 14px;
-    background: linear-gradient(135deg, #d99a4e, #b06a28); color: #fff;
-    text-decoration: none; box-shadow: 0 2px 10px rgba(90,60,20,.18);
+    background: linear-gradient(135deg, #3d9970, #1e4d38); color: #fff;
+    text-decoration: none; box-shadow: 0 2px 10px rgba(30,77,56,.18);
   }
-  .feature-card.alt { background: linear-gradient(135deg, #5b8c5a, #3f6b3e); }
-  .feature-card.snow { background: linear-gradient(135deg, #5b87b0, #2c4a6e); }
+  .feature-card.alt { background: linear-gradient(135deg, #4db6c4, #22808f); }
+  .feature-card.snow { background: linear-gradient(135deg, #57a7bd, #2c5f73); }
   .feature-card.sunrise { background: linear-gradient(135deg, #e08a3c, #a34d12); }
   .feature-card .f-title { font-size: 15px; font-weight: 800; line-height: 1.4; }
   .feature-card .f-sub { font-size: 12px; opacity: .92; margin-top: 4px; line-height: 1.5; }
@@ -44,66 +44,66 @@
   .search-box { position: relative; margin: 14px 0 10px; }
   .search-box input {
     width: 100%; padding: 13px 14px; font-size: 16px;
-    border: 2px solid #e5d5c0; border-radius: 12px; background: #fff;
+    border: 2px solid #d9e7de; border-radius: 12px; background: #fff;
     outline: none;
   }
-  .search-box input:focus { border-color: #d99a4e; }
+  .search-box input:focus { border-color: #2e8b6a; }
   .suggest {
     position: absolute; left: 0; right: 0; top: calc(100% + 4px);
-    background: #fff; border: 1px solid #e5d5c0; border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(90,60,20,.15);
+    background: #fff; border: 1px solid #d9e7de; border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(30,77,56,.15);
     overflow: hidden; z-index: 30; display: none;
   }
   .suggest.open { display: block; }
   .suggest a {
     display: flex; align-items: center; gap: 10px;
     padding: 8px 10px; text-decoration: none; color: inherit;
-    border-bottom: 1px solid #f3ead9;
+    border-bottom: 1px solid #eef4f0;
   }
   .suggest a:last-child { border-bottom: none; }
-  .suggest a:active { background: #faf1e3; }
+  .suggest a:active { background: #eef6f1; }
   .suggest img, .suggest .s-thumb {
     width: 56px; height: 42px; object-fit: cover; border-radius: 6px; flex: none;
-    background: linear-gradient(135deg, #d99a4e, #8a5a2b);
+    background: linear-gradient(135deg, #2e8b6a, #1e4d38);
   }
   .suggest .s-name { font-size: 14px; font-weight: 600; }
-  .suggest .s-price { font-size: 12px; color: #c26d1b; margin-left: auto; white-space: nowrap; }
-  .suggest .s-none { padding: 12px; font-size: 13px; color: #8a7a68; }
+  .suggest .s-price { font-size: 12px; color: #1f7a8c; margin-left: auto; white-space: nowrap; }
+  .suggest .s-none { padding: 12px; font-size: 13px; color: #6d7f76; }
 
   /* テーマ開閉 */
   .theme-toggle {
     width: 100%; padding: 12px 14px; font-size: 15px; font-weight: 600;
-    background: #fff; color: #7a4a21; border: 2px solid #e5d5c0; border-radius: 12px;
+    background: #fff; color: #1e4d38; border: 2px solid #d9e7de; border-radius: 12px;
     display: flex; justify-content: space-between; align-items: center; cursor: pointer;
   }
-  .theme-toggle .current { font-size: 13px; color: #c26d1b; font-weight: 700; }
-  .theme-toggle .arrow { transition: transform .2s; font-size: 12px; color: #b39a7a; }
+  .theme-toggle .current { font-size: 13px; color: #1f7a8c; font-weight: 700; }
+  .theme-toggle .arrow { transition: transform .2s; font-size: 12px; color: #9db8ab; }
   .theme-toggle.open .arrow { transform: rotate(180deg); }
   .theme-panel { display: none; padding: 10px 2px 2px; }
   .theme-panel.open { display: block; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .chip {
     padding: 8px 14px; font-size: 14px; border-radius: 999px;
-    border: 1.5px solid #e0cdb2; background: #fff; color: #6b543c; cursor: pointer;
+    border: 1.5px solid #cfe0d6; background: #fff; color: #43554c; cursor: pointer;
   }
-  .chip.active { background: #d99a4e; border-color: #d99a4e; color: #fff; font-weight: 700; }
+  .chip.active { background: #2e8b6a; border-color: #2e8b6a; color: #fff; font-weight: 700; }
 
   /* 予算・エリア絞り込み */
   .filter-row { margin: 12px 0 4px; }
-  .filter-row .f-label { font-size: 13px; font-weight: 700; color: #7a4a21; margin-bottom: 6px; }
+  .filter-row .f-label { font-size: 13px; font-weight: 700; color: #1e4d38; margin-bottom: 6px; }
   .filter-row .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .filter-row .chip {
     padding: 12px 18px; font-size: 15px; min-height: 44px;
     border-width: 2px;
   }
-  .filter-note { font-size: 11.5px; color: #a08a6d; margin: 6px 0 0; }
+  .filter-note { font-size: 11.5px; color: #8a9a92; margin: 6px 0 0; }
 
   /* 並び替え・件数 */
   .toolbar { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
-  .toolbar .count { font-size: 13px; color: #8a7a68; }
+  .toolbar .count { font-size: 13px; color: #6d7f76; }
   .toolbar select {
     margin-left: auto; padding: 9px 10px; font-size: 14px;
-    border: 1.5px solid #e0cdb2; border-radius: 10px; background: #fff; color: #6b543c;
+    border: 1.5px solid #cfe0d6; border-radius: 10px; background: #fff; color: #43554c;
   }
 
   /* カード */
@@ -111,10 +111,10 @@
   @media (min-width: 700px) { .grid { grid-template-columns: repeat(4, 1fr); } }
   .card {
     background: #fff; border-radius: 14px; overflow: hidden;
-    box-shadow: 0 2px 10px rgba(90,60,20,.08); display: flex; flex-direction: column;
+    box-shadow: 0 2px 10px rgba(30,77,56,.08); display: flex; flex-direction: column;
   }
   .card a.cardlink { display: flex; flex-direction: column; text-decoration: none; color: inherit; height: 100%; }
-  .photo { position: relative; aspect-ratio: 16 / 10; flex: none; overflow: hidden; background: linear-gradient(135deg, #e0aa63, #8a5a2b); }
+  .photo { position: relative; aspect-ratio: 16 / 10; flex: none; overflow: hidden; background: linear-gradient(135deg, #7fc4ae, #1e4d38); }
   .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .photo .fallback-name {
     position: absolute; inset: 0; display: none; align-items: center; justify-content: center;
@@ -128,68 +128,182 @@
     font-size: 14.5px; font-weight: 700; line-height: 1.35;
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
   }
-  .card .price { font-size: 16px; font-weight: 800; color: #c26d1b; }
-  .card .meta { font-size: 11.5px; color: #8a7a68; line-height: 1.4; }
-  .card .note { font-size: 11px; color: #a08a6d; }
-  .card .point { font-size: 12px; color: #6b543c; line-height: 1.5; background: #faf1e3; border-radius: 8px; padding: 6px 8px; }
+  .card .price { font-size: 16px; font-weight: 800; color: #1f7a8c; }
+  .card .meta { font-size: 11.5px; color: #6d7f76; line-height: 1.4; }
+  .card .note { font-size: 11px; color: #8a9a92; }
+  .card .point { font-size: 12px; color: #43554c; line-height: 1.5; background: #eef6f1; border-radius: 8px; padding: 6px 8px; }
 
   /* 運営者紹介 */
   .about {
-    background: #fff; border: 2px solid #e5d5c0; border-radius: 14px;
+    background: #fff; border: 2px solid #d9e7de; border-radius: 14px;
     padding: 16px 16px 12px; margin: 14px 0 4px; text-align: left;
   }
-  .about h2 { font-size: 17px; color: #7a4a21; margin-bottom: 8px; }
+  .about h2 { font-size: 17px; color: #1e4d38; margin-bottom: 8px; }
   .about p { font-size: 13.5px; line-height: 1.7; margin-bottom: 8px; }
   .about ul { font-size: 13.5px; line-height: 1.7; margin: 0 0 8px 18px; }
-  .about a { color: #c26d1b; font-weight: 700; }
+  .about a { color: #1f7a8c; font-weight: 700; }
 
   /* 旅ブログ記事セクション */
   .articles { margin: 30px 0 4px; text-align: left; }
-  .articles h2 { font-size: 19px; color: #7a4a21; text-align: center; margin-bottom: 6px; }
-  .articles .a-sub { font-size: 12.5px; color: #8a7a68; text-align: center; margin-bottom: 12px; }
+  .articles h2 { font-size: 19px; color: #1e4d38; text-align: center; margin-bottom: 6px; }
+  .articles .a-sub { font-size: 12.5px; color: #6d7f76; text-align: center; margin-bottom: 12px; }
   .article-card {
     display: block; background: #fff; border-radius: 14px; padding: 14px 16px;
     margin-bottom: 10px; text-decoration: none; color: inherit;
-    box-shadow: 0 2px 10px rgba(90,60,20,.08);
+    box-shadow: 0 2px 10px rgba(30,77,56,.08);
   }
-  .article-card .a-title { font-size: 15px; font-weight: 800; color: #7a4a21; line-height: 1.45; }
+  .article-card .a-title { font-size: 15px; font-weight: 800; color: #1e4d38; line-height: 1.45; }
   .article-card .a-desc { font-size: 13px; color: #55504a; line-height: 1.65; margin-top: 5px; }
-  .article-card .a-more { font-size: 12.5px; color: #c26d1b; font-weight: 700; margin-top: 6px; }
-  .empty { text-align: center; color: #8a7a68; font-size: 14px; padding: 36px 0; display: none; }
+  .article-card .a-more { font-size: 12.5px; color: #1f7a8c; font-weight: 700; margin-top: 6px; }
+  .empty { text-align: center; color: #6d7f76; font-size: 14px; padding: 36px 0; display: none; }
 
   /* ページャー */
   .pager { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 20px; flex-wrap: wrap; }
   .pager button {
     min-width: 40px; padding: 9px 12px; font-size: 14px; border-radius: 10px;
-    border: 1.5px solid #e0cdb2; background: #fff; color: #6b543c; cursor: pointer;
+    border: 1.5px solid #cfe0d6; background: #fff; color: #43554c; cursor: pointer;
   }
-  .pager button.active { background: #d99a4e; border-color: #d99a4e; color: #fff; font-weight: 700; }
+  .pager button.active { background: #2e8b6a; border-color: #2e8b6a; color: #fff; font-weight: 700; }
   .pager button:disabled { opacity: .35; cursor: default; }
 
-  footer { margin-top: 34px; text-align: center; font-size: 12px; color: #a08a6d; }
+  footer { margin-top: 34px; text-align: center; font-size: 12px; color: #8a9a92; }
   footer .foot-sec {
-    text-align: left; background: #fff; border: 1px solid #e5d5c0; border-radius: 12px;
+    text-align: left; background: #fff; border: 1px solid #d9e7de; border-radius: 12px;
     padding: 12px 14px; margin: 0 auto 12px; max-width: 720px;
   }
-  footer .foot-sec h3 { font-size: 13px; color: #7a4a21; margin-bottom: 5px; text-align: left; }
+  footer .foot-sec h3 { font-size: 13px; color: #1e4d38; margin-bottom: 5px; text-align: left; }
   footer .foot-sec p { font-size: 12px; line-height: 1.7; color: #6b6259; margin-bottom: 4px; }
-  footer .foot-sec a { color: #c26d1b; }
+  footer .foot-sec a { color: #1f7a8c; }
   footer .yt {
     display: inline-block; margin-top: 10px; padding: 11px 20px;
     background: #e0342b; color: #fff; border-radius: 999px;
     text-decoration: none; font-size: 14px; font-weight: 700;
   }
+
+  /* ===== デザイン刷新（2026-12-15）緑×浅葱色・実写写真 ===== */
+  h1, .about h2, .articles h2, .gallery h2, .band .band-text {
+    font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho", "YuMincho", serif;
+  }
+  .card { border-radius: 16px; box-shadow: 0 3px 14px rgba(30,77,56,.10); }
+  .feature-card { border-radius: 16px; }
+  .article-card { border-radius: 16px; }
+
+  /* ヒーロー（ファーストビュー） */
+  .hero {
+    position: relative; border-radius: 22px; overflow: hidden;
+    min-height: 380px; display: flex; align-items: flex-end;
+    margin: 4px 0 18px; box-shadow: 0 10px 30px rgba(30,77,56,.22);
+    background: #1e4d38;
+  }
+  .hero img.hero-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 62%; display: block;
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(8,38,44,.10) 30%, rgba(8,38,44,.38) 62%, rgba(6,32,28,.72) 100%);
+  }
+  .hero-inner { position: relative; z-index: 1; padding: 26px 22px 24px; color: #fff; }
+  .hero .hero-eyebrow {
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .14em;
+    background: rgba(51,166,184,.85); color: #fff; padding: 5px 12px; border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    font-size: 34px; font-weight: 700; letter-spacing: .06em; line-height: 1.3;
+    color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,.35);
+  }
+  .hero .catch {
+    font-size: 15.5px; margin-top: 8px; line-height: 1.7;
+    text-shadow: 0 1px 6px rgba(0,0,0,.4);
+  }
+  .hero .sub {
+    font-size: 12.5px; margin-top: 6px; color: rgba(255,255,255,.88); line-height: 1.6;
+  }
+  @media (max-width: 640px) {
+    .hero { min-height: 300px; border-radius: 18px; }
+    .hero-inner { padding: 20px 16px 18px; }
+    .hero h1 { font-size: 26px; }
+    .hero .catch { font-size: 14px; }
+  }
+
+  /* 運営者プロフィール（丸写真） */
+  .about .profile { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+  .about .profile img {
+    width: 84px; height: 84px; border-radius: 50%; object-fit: cover;
+    object-position: 30% 28%; flex: none;
+    border: 3px solid #33a6b8; box-shadow: 0 3px 10px rgba(30,77,56,.18);
+  }
+  .about .profile .profile-text { font-size: 13.5px; line-height: 1.7; margin: 0; }
+  @media (max-width: 480px) {
+    .about .profile img { width: 68px; height: 68px; }
+  }
+
+  /* 旅の風景ギャラリー（横スクロール） */
+  .gallery { margin: 28px 0 6px; text-align: left; }
+  .gallery h2 { font-size: 20px; color: #1e4d38; text-align: center; letter-spacing: .05em; margin-bottom: 6px; }
+  .gallery .g-sub { font-size: 12.5px; color: #6d7f76; text-align: center; margin-bottom: 12px; }
+  .gallery-scroll {
+    display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 14px;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin; scrollbar-color: #33a6b8 transparent;
+  }
+  .gallery-scroll::-webkit-scrollbar { height: 6px; }
+  .gallery-scroll::-webkit-scrollbar-thumb { background: #33a6b8; border-radius: 3px; }
+  .gallery-scroll figure {
+    position: relative; flex: 0 0 76%; max-width: 400px;
+    border-radius: 16px; overflow: hidden; scroll-snap-align: start;
+    box-shadow: 0 4px 14px rgba(30,77,56,.14); margin: 0;
+  }
+  .gallery-scroll figure img { width: 100%; height: 230px; object-fit: cover; display: block; }
+  .gallery-scroll figcaption {
+    position: absolute; left: 0; right: 0; bottom: 0;
+    padding: 26px 12px 10px; color: #fff; font-size: 13px; font-weight: 600;
+    letter-spacing: .03em; text-shadow: 0 1px 4px rgba(0,0,0,.45);
+    background: linear-gradient(180deg, transparent, rgba(6,32,28,.62));
+  }
+  @media (min-width: 700px) {
+    .gallery-scroll figure { flex-basis: 31.5%; }
+    .gallery-scroll figure img { height: 210px; }
+  }
+
+  /* 帯状フォトバナー */
+  .band {
+    position: relative; margin: 30px 0 4px; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 6px 18px rgba(30,77,56,.16);
+  }
+  .band img { width: 100%; height: 180px; object-fit: cover; object-position: center 68%; display: block; }
+  .band .band-text {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 0 16px;
+    color: #fff; font-size: 19px; letter-spacing: .12em; line-height: 1.7;
+    text-shadow: 0 2px 8px rgba(0,0,0,.45);
+    background: rgba(14,44,38,.28);
+  }
+  @media (max-width: 640px) {
+    .band img { height: 140px; }
+    .band .band-text { font-size: 16px; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>🏨 紹介した宿まとめ</h1>
-    <p class="sub">YouTubeショートで紹介した宿を全部まとめました。<br>カードをタップすると楽天トラベルの予約ページへ飛べます。</p>
-  </header>
+  <section class="hero">
+    <img class="hero-bg" src="images/hero-sea.jpg" alt="透き通る海と緑の岬の風景">
+    <div class="hero-inner">
+      <span class="hero-eyebrow">YouTube「楽縁GAKUEN」の宿まとめ</span>
+      <h1>紹介した宿まとめ</h1>
+      <p class="catch">旅先で出会った景色と一緒に見つける、次に泊まりたい宿。</p>
+      <p class="sub">YouTubeショートで紹介した宿を全部まとめました。カードをタップすると楽天トラベルの予約ページへ飛べます。</p>
+    </div>
+  </section>
 
   <section class="about">
     <h2>このサイトについて・運営者紹介</h2>
+    <div class="profile">
+      <img src="images/about-amanohashidate.jpg" alt="天橋立を背に旅する運営者">
+      <p class="profile-text">各地を実際に旅して、動画とブログで紹介してきた宿だけを載せています。（写真：天橋立にて）</p>
+    </div>
     <p>このサイトは、YouTubeチャンネル「<a href="https://youtube.com/@gakuenno.1" target="_blank" rel="noopener">楽縁GAKUEN</a>」の運営者が、旅ショート動画や旅ブログで実際に紹介した宿だけをまとめたページです。「動画で見たあの宿、どこだっけ？」をすぐ探せるように、エリア・予算・テーマで絞り込める形にしています。</p>
     <p><strong>宿の選定基準</strong></p>
     <ul>
@@ -219,6 +333,41 @@
       <div class="f-sub">梅田・六甲・京都タワーなど10スポット。日の出時刻と近くの宿</div>
     </a>
   </div>
+
+  <section class="gallery">
+    <h2>📷 旅の風景</h2>
+    <p class="g-sub">運営者が実際に旅して撮った景色です。横にスクロールできます。</p>
+    <div class="gallery-scroll">
+      <figure>
+        <img src="images/gallery-tottori.jpg" alt="鳥取砂丘と海" loading="lazy">
+        <figcaption>鳥取砂丘</figcaption>
+      </figure>
+      <figure>
+        <img src="images/gallery-susuki.jpg" alt="ススキ野原と青空、山並み" loading="lazy">
+        <figcaption>ススキ野原と秋の空</figcaption>
+      </figure>
+      <figure>
+        <img src="images/gallery-kanazawa.jpg" alt="金沢駅 鼓門（夕方）" loading="lazy">
+        <figcaption>金沢駅 鼓門</figcaption>
+      </figure>
+      <figure>
+        <img src="images/gallery-zenigata.jpg" alt="銭形砂絵と瀬戸内海" loading="lazy">
+        <figcaption>銭形砂絵</figcaption>
+      </figure>
+      <figure>
+        <img src="images/gallery-momiji-night.jpg" alt="紅葉ライトアップの石畳参道（夜）" loading="lazy">
+        <figcaption>紅葉の参道、灯りに照らされて</figcaption>
+      </figure>
+      <figure>
+        <img src="images/gallery-bamboo-lights.jpg" alt="竹細工の鞠灯籠イルミネーション" loading="lazy">
+        <figcaption>竹灯籠のイルミネーション</figcaption>
+      </figure>
+      <figure>
+        <img src="images/gallery-snow-shrine.jpg" alt="雪の神社参道と赤い灯籠（夜）" loading="lazy">
+        <figcaption>雪の夜、灯籠の灯る参道</figcaption>
+      </figure>
+    </div>
+  </section>
 
   <div class="search-box">
     <input type="search" id="q" placeholder="宿名・エリアで検索（1文字から候補が出ます）" autocomplete="off">
@@ -255,6 +404,11 @@
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty">条件に合う宿が見つかりませんでした。</div>
   <div class="pager" id="pager"></div>
+
+  <div class="band">
+    <img src="images/gallery-susuki.jpg" alt="ススキ野原と青空" loading="lazy">
+    <div class="band-text">旅先で出会った景色の先に、<br>泊まりたい宿がある。</div>
+  </div>
 
   <section class="articles">
     <h2>📖 旅ブログのモデルコース記事</h2>
