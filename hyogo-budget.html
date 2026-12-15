@@ -93,9 +93,10 @@
 </div>
 
 <script>
-var MOSHI = "https://af.moshimo.com/af/c/click?a_id=5960636&p_id=55&pc_id=55&pl_id=624&url=";
+var AFL = "https://hb.afl.rakuten.co.jp/hgc/5af14daf.8a59dedb.5af14db0.4eb4919c/?pc=";
+var AFL_SUFFIX = "&link_type=hybrid_url&ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9";
 function rakutenLink(id) {
-  return MOSHI + encodeURIComponent("https://travel.rakuten.co.jp/HOTEL/" + id + "/" + id + ".html");
+  return AFL + encodeURIComponent("https://travel.rakuten.co.jp/HOTEL/" + id + "/" + id + ".html") + AFL_SUFFIX;
 }
 function photoUrl(id) { return "https://trvimg.r10s.jp/share/HOTEL/" + id + "/" + id + ".jpg"; }
 
